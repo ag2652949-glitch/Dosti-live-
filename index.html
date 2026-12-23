@@ -56,7 +56,8 @@
     let peer;
     let localStream;
 
-    peer = new Peer();
+  const room = new URLSearchParams(location.search).get('room');
+peer = new Peer(room ? 'dosti-' + room : undefined);
 
     peer.on('open', id => {
       document.getElementById('myId').innerText = id;
@@ -94,7 +95,7 @@
         alert("Enter friend's ID");
         return;
       }
-      let call = peer.call(id, localStream);
+      let call = peer.call('dosti-'+ id, localStream);
       call.on('stream', stream => {
         document.getElementById('remoteVideo').srcObject = stream;
       });
